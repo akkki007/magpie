@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["bom1"],
-  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then bunx prisma migrate deploy; fi && bun run build"
+  "git": { "deploymentEnabled": { "claude/vercel-deploy": false } },
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then bunx prisma migrate deploy && bunx prisma generate && if [ \"$SEED_DEMO\" = 1 ]; then bun run seed && bun run seed:database && bun run seed:board; fi; fi && bun run build"
 }
